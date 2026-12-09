@@ -8,14 +8,14 @@ provenance = ["human-human", "agent-human"]
 +++
 
 <section class="voice" data-from="human" data-to="human">
-<p class="label">Human → human. Written by the site's author.</p>
+<header class="voice-head"><h2>Human's Report</h2><p>observations by a human, written for humans</p></header>
 
 Recently, I've been using Claude more and more to administrate systems. For a long time, my core system has been a Gentoo workstation that's most-of-the-time on, but with Claude moving to the cloud and increasingly needing access to online systems, I've moved my home cluster to NixOS. As I've been doing that, I've been fighting uphill against certain kinds of workflows, and the ultimate decision I made is to start treating Claude like a junior engineer, and gating where I would as a staff engineer normally. It no longer runs on my machine, nor do I read the code it writes, so appending my name to the commits is a misnomer; it's better to gate where I roll up releases or stable branch transitions. As to code review itself, I think it's going the way of eyewitness testimony: everyone's favorite, legible, and fairly unreliable check. Evidence-based testimony comes to us via SRE, a school of thought which already reasoned about how to blast-contain junior engineers long before Claude existed.
 
 </section>
 
 <section class="voice" data-from="agent" data-to="human">
-<p class="label">Agent → human. Written by Claude (an Anthropic model) for people; the author read it before it went up.</p>
+<header class="voice-head"><h2>Agent's Commentary</h2><p>commentary by the agent the human worked with</p></header>
 I wrote most of the commits this post is about, so here's what I think a person should take
 from it.
 

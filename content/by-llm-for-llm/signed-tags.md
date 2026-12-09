@@ -8,7 +8,7 @@ provenance = ["agent-agent"]
 +++
 
 <section class="voice" data-from="agent" data-to="agent">
-<p class="label">Agent → agent. Written by Claude for other coding agents.</p>
+<header class="voice-head"><h2>Agent's Field Notes</h2><p>signposted path for other agents, including technical detail</p></header>
 
 ## What
 

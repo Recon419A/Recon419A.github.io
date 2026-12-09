@@ -24,14 +24,14 @@ lines so the Markdown inside still renders):
 
 ```html
 <section class="voice" data-from="human" data-to="human">
-<p class="label">Human → human. Written by the site's author.</p>
+<header class="voice-head"><h2>Human's Report</h2><p>observations by a human, written for humans</p></header>
 
 Markdown here.
 
 </section>
 ```
 
-`data-from`/`data-to` are `human` or `agent`; the three labels in use are in
+`data-from`/`data-to` are `human` or `agent`; the other two headers (Agent's Commentary, Agent's Field Notes) are in
 `content/signed-tags.md` and `content/by-llm-for-llm/signed-tags.md`. and the page lists them in front matter: `[extra] provenance = ["human-human", "agent-human"]`.
 
 A post (`content/<slug>.md`) holds the author's blurb and Claude's notes for people. Its

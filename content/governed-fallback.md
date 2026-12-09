@@ -34,6 +34,11 @@ chat application to, the application makes the call, and the application pastes 
 into the conversation. The tool server sees the application, not the model. Only the application
 knows both where a piece of data came from and where the conversation is about to go.
 
+<figure>
+<img src="/img/governed-fallback/hub.svg" alt="The chat application sits between the person, the model and the internal systems; the model never contacts internal systems directly.">
+<figcaption>The application is the hub. The model sees only what the application sends, and the internal systems hear only from the application.</figcaption>
+</figure>
+
 **Why one tool result taints the whole conversation.** A model remembers nothing between
 messages. The application re-sends the entire conversation every time. So a ledger figure that
 arrives in message three is in message four, five and every message after, restated in the
@@ -42,12 +47,22 @@ message. And a conversation that has touched internal data can't be handed to th
 model with its history. It can pause, or start fresh with no history and no tools. Anything
 promising a seamless handoff is promising something the mechanics don't allow.
 
+<figure>
+<img src="/img/governed-fallback/taint.svg" alt="A five-exchange conversation: after an internal figure enters in exchange three, every later exchange must stay internal.">
+<figcaption>Internal data propagates forward and never recedes. “May this go external?” has to be asked of the conversation, not the message.</figcaption>
+</figure>
+
 **What we proposed.** A gateway between the application and every model, which the tool servers
 also sit behind. It labels each item by the source it came from, hands the application an opaque
 handle instead of the content, and resolves handles only for the internal model. For the external
 model it refuses handles, strips the tool definitions, and swaps in a system prompt that says
 nothing about internal systems. If anything is unlabelled or unresolvable, it isn't sent. A bug
 in the application can withhold data from a model; it can't push data outward.
+
+<figure>
+<img src="/img/governed-fallback/gateway.svg" alt="A gateway between the application and both models labels internal data by source, supplies it to the internal model, and withholds it from the external one.">
+<figcaption>The gateway supplies internal data to the internal model and withholds it from the external one. A fault elsewhere can withhold data from a model, but not send it outward.</figcaption>
+</figure>
 
 **The honest trade.** When the internal model is down, a conversation that has touched internal
 data has two options: break the trust rule, or continue as stateless, dataless work with no

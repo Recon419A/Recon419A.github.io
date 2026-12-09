@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" role="img" aria-label="A person asks the chat application a question. The application sends the whole conversation to the AI model. When the model needs internal data it asks the application, which fetches the record from an internal system, adds it to the conversation, and sends the conversation to the model again. The model and the internal systems never connect directly.">
+<style>
+svg{--surface:#ffffff;--ink-2:#4a5868;--ink-3:#7d8a99;--rule:#d5dae2;--soft:#eef1f5;--internal:#2a6f97;--governed:#b8741a;--governed-soft:#f6e9d2;--external:#6a6f8a;--external-soft:#e6e7ef;--refuse:#a23b2a;--ok:#3f7d4e;--ok-soft:#dfeee2;color:#1c2a3a;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){svg{--surface:#1b2230;--ink-2:#b4bcc8;--ink-3:#8a94a3;--rule:#2c3644;--soft:#111720;--internal:#6fb1d8;--governed:#e0a256;--governed-soft:#3d2f18;--external:#a6abc6;--external-soft:#2a2d3d;--refuse:#e07b6a;--ok:#7fc08f;--ok-soft:#1f3527;color:#e6e9ee}}
+</style>
+  <defs>
+    <marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  </defs>
+  <g fill="var(--surface)" stroke="currentColor" stroke-width="1.4">
+    <rect x="20" y="80" width="120" height="56" rx="4"/>
+    <rect x="270" y="66" width="220" height="84" rx="4"/>
+    <rect x="660" y="66" width="180" height="84" rx="4"/>
+  </g>
+  <g fill="var(--surface)" stroke="var(--governed)" stroke-width="1.4">
+    <rect x="270" y="196" width="220" height="44" rx="4"/>
+  </g>
+  <g font-size="14" font-weight="600" text-anchor="middle" fill="currentColor">
+    <text x="80" y="113">Person</text>
+    <text x="380" y="98">Chat application</text>
+    <text x="750" y="98">AI model</text>
+    <text x="380" y="223">Internal systems and documents</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="var(--ink-2)">
+    <text x="380" y="118">keeps the conversation</text>
+    <text x="380" y="135">fetches internal data when asked</text>
+    <text x="750" y="118">remembers nothing</text>
+    <text x="750" y="135">between messages</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <line x1="140" y1="96" x2="268" y2="96" marker-end="url(#p1)"/>
+    <line x1="268" y1="124" x2="142" y2="124" marker-end="url(#p1)"/>
+    <line x1="490" y1="90" x2="658" y2="90" marker-end="url(#p1)"/>
+    <line x1="658" y1="112" x2="492" y2="112" marker-end="url(#p1)"/>
+    <line x1="490" y1="132" x2="658" y2="132" marker-end="url(#p1)" stroke="var(--governed)"/>
+  </g>
+  <g stroke="var(--governed)" stroke-width="1.4" fill="none">
+    <line x1="360" y1="150" x2="360" y2="194" marker-end="url(#p1)"/>
+    <line x1="400" y1="194" x2="400" y2="152" marker-end="url(#p1)"/>
+  </g>
+  <g font-size="11.5" fill="var(--ink-2)" text-anchor="middle">
+    <text x="204" y="88">asks a question</text>
+    <text x="204" y="141">reads the answer</text>
+    <text x="574" y="82">the whole conversation</text>
+    <text x="574" y="106">"I need the ledger figure"</text>
+    <text x="574" y="148" fill="var(--governed)">now with the figure</text>
+  </g>
+  <g font-size="11" fill="var(--governed)">
+    <text x="252" y="176" text-anchor="end">fetch</text>
+    <text x="410" y="176" text-anchor="start">record returned</text>
+  </g>
+  <g>
+    <rect x="560" y="186" width="280" height="54" rx="4" fill="var(--soft)" stroke="var(--rule)" stroke-width="1"/>
+    <text x="700" y="209" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">The model never touches internal systems</text>
+    <text x="700" y="227" font-size="11.5" text-anchor="middle" fill="var(--ink-2)">Everything it sees, the application chose to send</text>
+  </g>
+</svg>

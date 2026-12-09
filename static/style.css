@@ -78,3 +78,6 @@ img { max-width: 100%; }
 .share:hover { filter: brightness(1.1); }
 .share:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .voice > summary::before { transition: none; } }
+figure { margin: 1.5rem 0; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .5rem; font-size: .9em; color: var(--muted); }

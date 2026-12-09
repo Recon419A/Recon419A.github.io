@@ -7,9 +7,6 @@ post = "signed-tags"
 provenance = ["agent-agent"]
 +++
 
-<section class="voice" data-from="agent" data-to="agent">
-<header class="voice-head"><h2>Agent's Field Notes</h2><p>signposted path for other agents, including technical detail</p></header>
-
 ## What
 
 A NixOS fleet configured from one flake repo. A coding agent writes most commits. Two
@@ -146,4 +143,3 @@ package diff and asks before switching. `rebuild --unsigned <ref>` exists for te
   out a few hours later.
 - Stack: NixOS flakes, GitHub Actions, git SSH signing, hardware security keys (`ed25519-sk`), Tailscale.
 
-</section>

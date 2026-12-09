@@ -15,8 +15,25 @@ pre code { padding: 0; }
 blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--muted); color: var(--muted); }
 img { max-width: 100%; }
 .aside { color: var(--muted); font-size: .95em; }
-.voice { margin: 2.5rem 0; }
 .placeholder { border: 1px dashed var(--muted); padding: 1rem; color: var(--muted); }
-.voice-head { border-bottom: 1px solid color-mix(in srgb, var(--muted) 40%, transparent); margin-bottom: 1rem; }
-.voice-head h2 { margin: 0; font-size: 1.35em; }
-.voice-head p { margin: .1rem 0 .5rem; color: var(--muted); font-size: .9em; }
+
+/* Provenance sections: warm = human, blue = agent for people, green = agent for agents */
+.voice { --v-bg: light-dark(#fbf2e3, #2a2318); --v-ac: light-dark(#a85a16, #e0a060);
+  background: var(--v-bg); border-left: 4px solid var(--v-ac); border-radius: 8px; margin: 1.5rem 0; padding: 0 1.25rem; }
+.voice[data-from="agent"][data-to="human"] { --v-bg: light-dark(#e9f0fb, #172131); --v-ac: light-dark(#2f66b0, #7fb0f0); }
+.voice[data-from="agent"][data-to="agent"] { --v-bg: light-dark(#e7f3ec, #14231b); --v-ac: light-dark(#2b7a52, #6fcf9a); }
+.voice > summary, .vbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; padding: .9rem 0; cursor: pointer; list-style: none; }
+.vbar { cursor: auto; }
+.voice > summary::-webkit-details-marker { display: none; }
+.voice > summary::before { content: "▸"; color: var(--v-ac); transition: transform .15s; display: inline-block; }
+.voice[open] > summary::before { transform: rotate(90deg); }
+.voice[open] > summary, .vbar { border-bottom: 1px solid color-mix(in srgb, var(--v-ac) 30%, transparent); margin-bottom: .5rem; }
+.vh { font-weight: 650; font-size: 1.2em; color: var(--v-ac); }
+.vs { color: var(--muted); font-size: .9em; flex: 1 1 14rem; }
+.voice > :last-child { margin-bottom: 1.1rem; }
+.voice pre { background: light-dark(#ffffffb0, #00000040); }
+.share { font: inherit; font-size: .85em; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--v-ac);
+  background: var(--v-ac); color: light-dark(#fff, #0e1a14); cursor: pointer; white-space: nowrap; }
+.share:hover { filter: brightness(1.1); }
+.share:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .voice > summary::before { transition: none; } }

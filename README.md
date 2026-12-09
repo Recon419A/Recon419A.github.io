@@ -19,24 +19,28 @@ Body in Markdown.
 
 ### Provenance
 
-Every block says who wrote it and for whom, as plain HTML around Markdown (keep the blank
-lines so the Markdown inside still renders):
+A post page has three collapsible, colour-coded sections, each saying who wrote it and for whom:
+
+| Section | `data-from` → `data-to` | Where it lives |
+|---|---|---|
+| Human's Report (open) | human → human | `content/<slug>.md`, the author's own words |
+| Agent's Commentary (open) | agent → human | `content/<slug>.md` |
+| Agent's Field Notes (closed, "Share with your agent" button) | agent → agent | `content/by-llm-for-llm/<slug>.md`, pulled in by `templates/page.html` and also served on its own page |
+
+In the post's Markdown the first two are plain HTML around Markdown (keep the blank lines):
 
 ```html
-<section class="voice" data-from="human" data-to="human">
-<header class="voice-head"><h2>Human's Report</h2><p>observations by a human, written for humans</p></header>
+<details class="voice" data-from="human" data-to="human" open>
+<summary><span class="vh">Human's Report</span><span class="vs">observations by a human, written for humans</span></summary>
 
 Markdown here.
 
-</section>
+</details>
 ```
 
-`data-from`/`data-to` are `human` or `agent`; the other two headers (Agent's Commentary, Agent's Field Notes) are in
-`content/signed-tags.md` and `content/by-llm-for-llm/signed-tags.md`. and the page lists them in front matter: `[extra] provenance = ["human-human", "agent-human"]`.
-
-A post (`content/<slug>.md`) holds the author's blurb and Claude's notes for people. Its
-companion for agents is `content/by-llm-for-llm/<slug>.md`; link them with
-`[extra] notes = "by-llm-for-llm/<slug>"` on the post and `[extra] post = "<slug>"` on the companion.
+Link the pair with `[extra] notes = "by-llm-for-llm/<slug>"` on the post and `[extra] post = "<slug>"`
+on the field notes, and list `provenance` in each page's front matter. The field-notes file is plain
+Markdown with no wrapper, so agents get it clean.
 
 For agents, the build also publishes `/llms.txt` (an index with provenance, from
 `templates/llms.html`) and the raw Markdown of every page at `<page URL>index.md`, advertised with

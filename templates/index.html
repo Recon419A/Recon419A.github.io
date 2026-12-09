@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="home">
 <p class="lede">{{ config.description }}</p>
+<div class="feed">
 {% if paginator.pages %}
 <ol class="cards">
   {% for page in paginator.pages %}
@@ -25,4 +27,9 @@
 {% else %}
 <p>Nothing here yet.</p>
 {% endif %}
+</div>
+<aside class="about">
+  <p>This blog was started December 9th, 2026, to track my ongoing work with agents; some posts describe work that predates it.</p>
+</aside>
+</div>
 {% endblock %}

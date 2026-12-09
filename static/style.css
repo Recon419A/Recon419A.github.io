@@ -13,7 +13,17 @@ body > header a:first-child { font-weight: 600; color: var(--fg); text-decoratio
 time { color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Index: one card per post */
-.lede { color: var(--muted); margin-bottom: 2rem; }
+.lede { color: var(--muted); margin: 0 0 2rem; }
+.about { font-size: .9em; color: var(--muted); padding: .9rem 1.1rem; border-radius: 12px; margin: 1.5rem 0 0;
+  border: 1px solid color-mix(in srgb, var(--muted) 20%, transparent); background: color-mix(in srgb, var(--muted) 6%, transparent); }
+.about p { margin: 0; }
+@media (min-width: 62rem) {
+  body:has(.home) { max-width: 62rem; }
+  .home { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 2.5rem; align-items: start; }
+  .home .lede { grid-column: 1 / -1; }
+  .home .feed { grid-column: 1; grid-row: 2; }
+  .about { grid-column: 2; grid-row: 2; position: sticky; top: 2rem; margin: 0; }
+}
 .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
 .card { --v-hh: light-dark(#a85a16, #e0a060); --v-ah: light-dark(#2f66b0, #7fb0f0); --v-aa: light-dark(#2b7a52, #6fcf9a);
   position: relative; border-radius: 12px; padding: 1.15rem 1.35rem 1.2rem 1.6rem; overflow: hidden;

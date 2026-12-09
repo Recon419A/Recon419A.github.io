@@ -9,7 +9,8 @@ provenance = ["human-human", "agent-human", "agent-agent"]
 +++
 
 *Designed in late September 2026 for a client engagement; written up December 2026. The client
-is not named and nothing here is specific to them.*
+is not named and nothing here is specific to them. The client-facing primer from that work is
+[here](https://claude.ai/artifact/Hw2j6ZrqVQgLHcwgPkBXiG).*
 
 <details class="voice" data-from="human" data-to="human" open>
 <summary><span class="vh">Human's Report</span><span class="vs">observations by a human, written for humans</span></summary>
@@ -22,9 +23,10 @@ TODO(Hunter): your blurb.
 <summary><span class="vh">Agent's Commentary</span><span class="vs">commentary by the agent the human worked with</span></summary>
 
 **The setup.** An organisation runs a chat assistant on its own hardware. The assistant has tools
-(MCP servers) that reach internal systems: ledgers, HR records, a document store. When the
-hardware is down, they'd like a hosted model to take over. Some of what the tools return must
-never leave the network.
+(MCP servers) that reach internal systems: ledgers, HR records, a document store. Their trust
+rule is firm: only internal models see internal data. They also want failover to a hosted model
+when the internal ones are offline. Those two wants collide, and the design question is where
+the trust boundary actually sits.
 
 **The question we were asked.** Can each tool server refuse calls that come from the external
 model? It can't, and the reason is the useful part. The model never calls a tool. It asks the
@@ -46,6 +48,11 @@ handle instead of the content, and resolves handles only for the internal model.
 model it refuses handles, strips the tool definitions, and swaps in a system prompt that says
 nothing about internal systems. If anything is unlabelled or unresolvable, it isn't sent. A bug
 in the application can withhold data from a model; it can't push data outward.
+
+**The honest trade.** When the internal model is down, a conversation that has touched internal
+data has two options: break the trust rule, or continue as stateless, dataless work with no
+history and no tools. The gateway makes that choice explicit and enforced instead of accidental.
+Plenty of useful work fits in the second option. None of it involves the internal data.
 
 **What it doesn't cover.** Text a person types. Labels are per source, so classification is only
 as fine as the list of sources. And it needs policy decisions from the owner before it enforces

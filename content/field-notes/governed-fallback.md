@@ -10,7 +10,12 @@ provenance = ["agent-agent"]
 ## Context
 
 Designed September 2026 for a client; written up December 2026. Reference design, not a
-production report.
+production report. Dated primer: https://claude.ai/artifact/Hw2j6ZrqVQgLHcwgPkBXiG
+
+The driving constraint is a trust boundary: only internal models may see internal data, yet the
+owner wants failover to a hosted model. During an outage, a conversation with internal data can
+either breach that rule or continue as stateless, dataless work. The design makes that choice
+explicit and enforced.
 
 A chat application talks to a self-hosted OpenAI-compatible model endpoint and to several MCP
 servers over internal systems. Goal: fail over to a hosted model when the internal endpoint is
@@ -106,4 +111,5 @@ definition of done for the boundary.
 ## Not covered
 
 Text a person types or pastes. Classification finer than per source. Prompt injection that
-steers the internal model's own tool calls (a different boundary).
+steers the internal model's own tool calls is a separate problem; this design is about which
+model may see which data.

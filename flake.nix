@@ -17,7 +17,18 @@
           nativeBuildInputs = [ pkgs.zola ];
           # zola builds an HTTP client at startup and panics without a CA bundle, even offline.
           SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-          buildPhase = "zola build --output-dir $out";
+          buildPhase = ''
+            zola build --output-dir $out
+            # llms.txt is rendered by Zola as a hidden page; move it to the root.
+            mv $out/llms/index.html $out/llms.txt && rmdir $out/llms
+            sed -i '/\/llms\//d' $out/sitemap.xml
+            # Plain Markdown beside every built page (<url>index.md), for agents.
+            cd content
+            find . -name '*.md' ! -name '_index.md' | while read -r f; do
+              d=$out/''${f%.md}
+              if [ -d "$d" ]; then cp "$f" "$d/index.md"; fi
+            done
+          '';
           dontInstall = true;
         };
       });

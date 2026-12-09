@@ -3,9 +3,11 @@ title = "I stopped reviewing my agent's code. I sign its releases instead."
 date = 2026-12-09
 description = "A one-person home lab, a cloud agent that writes most of the commits, and why a YubiKey-signed tag beat a review gate."
 draft = true
+[extra]
+notes = "notes/signed-tags"
 +++
 
-I run a small home lab: four NixOS machines, one repo that describes all of them, and a cloud
+I run a small home lab: a handful of NixOS machines, one repo that describes all of them, and a cloud
 agent that writes most of the commits. In the first nine days of December that repo took about
 300 commits. I read very few of them.
 
@@ -70,7 +72,7 @@ without making it the boot default, checks that SSH and Tailscale still answer, 
 commits to it. If anything fails, it switches back. Everything else deploys when I run
 `rebuild`, which picks the same tag.
 
-The first release went out the morning after we designed it.
+The first signed release went out a few hours after we designed it.
 
 ## What this buys, and what it doesn't
 

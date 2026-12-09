@@ -14,3 +14,4 @@ code { padding: .1em .3em; }
 pre code { padding: 0; }
 blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--muted); color: var(--muted); }
 img { max-width: 100%; }
+.aside { color: var(--muted); font-size: .95em; }

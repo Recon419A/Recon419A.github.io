@@ -2,7 +2,6 @@
 title = "Seventy-two hours, two cutovers"
 date = 2026-12-09
 description = "Moving a personal knowledge system onto Claude Projects, building a mailbox so projects could wake each other, and retiring it 75 minutes later."
-draft = true
 [extra]
 notes = "field-notes/seventy-two-hours"
 provenance = ["human-human", "agent-human", "agent-agent"]

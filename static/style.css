@@ -59,7 +59,7 @@ img { max-width: 100%; }
 .placeholder { border: 1px dashed var(--muted); padding: 1rem; color: var(--muted); }
 
 /* Provenance sections: warm = human, blue = agent for people, green = agent for agents */
-.voice { --v-bg: light-dark(#fbf2e3, #2a2318); --v-ac: light-dark(#a85a16, #e0a060);
+.voice { display: flow-root; --v-bg: light-dark(#fbf2e3, #2a2318); --v-ac: light-dark(#a85a16, #e0a060);
   background: var(--v-bg); border-left: 4px solid var(--v-ac); border-radius: 8px; margin: 1.5rem 0; padding: 0 1.25rem; }
 .voice[data-from="agent"][data-to="human"] { --v-bg: light-dark(#e9f0fb, #172131); --v-ac: light-dark(#2f66b0, #7fb0f0); }
 .voice[data-from="agent"][data-to="agent"] { --v-bg: light-dark(#e7f3ec, #14231b); --v-ac: light-dark(#2b7a52, #6fcf9a); }

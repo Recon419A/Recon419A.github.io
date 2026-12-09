@@ -8,15 +8,14 @@ notes = "notes/signed-tags"
 +++
 
 I run a small home lab: a handful of NixOS machines, one repo that describes all of them, and a cloud
-agent that writes most of the commits. In the first nine days of December that repo took about
-300 commits. I read very few of them.
+agent that writes most of the commits. It takes hundreds of commits a month. I read very few of them.
 
 This is about what I put in place of reading them.
 
 ## The gate I built first
 
 The obvious move was a review gate. I added a CI check that blocked merging any PR touching
-authentication (SSH keys, sudo, PAM, users) until I put a `hunter-approved` label on it. The
+authentication (SSH keys, sudo, PAM, users) until I put an approval label on it. The
 agent couldn't add the label; only I could. Everything else auto-merged.
 
 It lasted two days. The check matched on keywords, so a PR that added Windows to the boot menu
@@ -28,6 +27,10 @@ That's the part worth being honest about. Code review is eyewitness testimony: i
 evidence, and it mostly isn't. A tired person glancing at a diff they didn't write, on the
 twentieth PR of the day, is attesting to very little. The gate wasn't buying safety. It was
 buying a ritual, and charging me attention for it.
+
+The SRE answer is the boring one: take the guarantee out of a person's attention and put it in
+machinery. Required checks, a VM test of who can log in, health checks that roll back on their
+own. Then spend the human on the one decision machinery can't make.
 
 ## What I actually wanted to approve
 
@@ -67,8 +70,8 @@ The allowed-signers list comes from the system that's *already running*, never f
 being checked. A commit can't vouch for itself, and changing who may sign takes a signed tag. The
 second rule means an old signed tag can't be replayed to roll a machine back.
 
-The always-on server in the closet polls every fifteen minutes, builds the tag, switches to it
-without making it the boot default, checks that SSH and Tailscale still answer, and only then
+The always-on server polls every fifteen minutes, builds the tag, switches to it
+without making it the boot default, checks that I can still reach it over SSH, and only then
 commits to it. If anything fails, it switches back. Everything else deploys when I run
 `rebuild`, which picks the same tag.
 
@@ -83,7 +86,7 @@ land in the one place it does any good, once per release instead of once per com
 It does not stop someone who owns my GitHub account. Nothing inside the account does; the
 account is the root of trust, and hardening it is a separate job.
 
-The general shape, I think, holds beyond one person's closet. Once an agent writes the code, a
+The general shape, I think, holds beyond one person's home lab. Once an agent writes the code, a
 human approving each diff is theater. Put the human where a staff engineer sits: sign off on
 what ships, with a short, specific summary of what changes, and let tests and policy carry
 the rest.

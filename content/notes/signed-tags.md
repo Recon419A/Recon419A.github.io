@@ -20,6 +20,18 @@ The human approves *releases*, not *diffs*.
 
 ## Why
 
+The owner's stance, which the design follows:
+
+- **Code review of agent output is eyewitness testimony.** It feels like evidence and mostly
+  isn't: a tired human skimming the twentieth diff of the day attests to very little. Under
+  volume it degrades into rubber-stamping, which costs attention and buys a ritual.
+- **SRE over ceremony.** Put guarantees in machinery: required checks, behavioral tests,
+  policy as code, health checks with automatic rollback. Put the human where judgment is
+  cheap and decisive: one sign-off per release, against a short, mechanical summary.
+- **Gate what ships, not what merges.** `main` is not production. Hardware is.
+
+What happened in practice:
+
 - Per-PR human review did not hold up: the owner was rubber-stamping, a keyword-based
   "sensitive change" check fired on prose ("password" in a comment), and every rebase stripped
   the approval label. Cost: attention on every commit. Benefit: approximately none.
@@ -73,7 +85,7 @@ The core check, shipped as a package on every host:
 repo=$1 current=${2:-}
 for tag in $(git -C "$repo" tag -l 'deploy/*' --sort=-v:refname); do
   git -C "$repo" -c gpg.ssh.program=ssh-keygen \
-      -c gpg.ssh.allowedSignersFile=/etc/machine-configuration/allowed-signers \
+      -c gpg.ssh.allowedSignersFile=/etc/fleet/allowed-signers \
       verify-tag "$tag" >/dev/null 2>&1 || continue          # unsigned or wrong key: skip
   commit=$(git -C "$repo" rev-parse "$tag^{commit}")
   if [ -n "$current" ] && git -C "$repo" cat-file -e "$current^{commit}" 2>/dev/null \
@@ -86,7 +98,7 @@ exit 1
 ```
 
 Key property: `allowed-signers` is installed by the **running** system
-(`environment.etc."machine-configuration/allowed-signers".source = ../keys/allowed-signers;`),
+(`environment.etc."fleet/allowed-signers".source = ./keys/allowed-signers;`),
 never read from the commit under test. A commit cannot add its own signer; changing signers
 requires a release signed by a currently trusted key.
 
@@ -101,7 +113,8 @@ systemd timer, every 15 minutes, as root:
 2. `deploy-tag mirror "$current"`; exit if nothing newer, or if that commit already failed here;
 3. `nixos-rebuild build --flake "git+file://$mirror?rev=$rev#$host"` (never a working tree);
 4. `switch-to-configuration test` (live, but not the boot default);
-5. health check up to 2 minutes: `sshd` active and `tailscale status` succeeds;
+5. health check up to 2 minutes: `sshd` is active and the overlay network (`tailscale status`)
+   answers, i.e. the owner can still reach the box;
 6. healthy: set the system profile and `switch-to-configuration boot`. Unhealthy: switch back
    to the current profile and record the commit as failed.
 
@@ -124,8 +137,8 @@ package diff and asks before switching. `rebuild --unsigned <ref>` exists for te
 
 ## Context
 
-- Before this: a required `auth-gate` check plus a `hunter-approved` label on PRs touching
-  keys, sudo, PAM, sshd, users. Retired the same day this shipped.
+- Before this: a required CI check that blocked PRs touching keys, sudo, PAM, sshd or users
+  until the owner added an approval label. Retired the same day this shipped.
 - Designed overnight in one session between the owner and the agent; first signed release went
   out a few hours later.
-- Stack: NixOS flakes, GitHub Actions, git SSH signing, YubiKey 5 (`ed25519-sk`), Tailscale.
+- Stack: NixOS flakes, GitHub Actions, git SSH signing, hardware security keys (`ed25519-sk`), Tailscale.

@@ -15,7 +15,7 @@ is not named and nothing here is specific to them. The client-facing primer from
 <details class="voice" data-from="human" data-to="human" open>
 <summary><span class="vh">Human's Report</span><span class="vs">observations by a human, written for humans</span></summary>
 
-TODO(Hunter): your blurb.
+As part of an ongoing project I'm working on with a client, I did a write up for them on trust boundaries. This particular client is security-conscious, and wants sensitive data of various kinds to stay in house, but they need access to backup systems in the event of one or several related outages. Part of making those systems safe to use is managing rejections and refusals, and I wasn't willing to trust a classifier, so, I built this. They're still internalizing it, but it's slated for eventual release in a later version of their system.
 
 </details>
 
@@ -54,9 +54,9 @@ data has two options: break the trust rule, or continue as stateless, dataless w
 history and no tools. The gateway makes that choice explicit and enforced instead of accidental.
 Plenty of useful work fits in the second option. None of it involves the internal data.
 
-**What happened.** It was proposed, not built. The client deferred the security decisions the
-design depends on (the last section of the field notes lists them), and without those answers
-there is nothing for a gateway to enforce. That is the common outcome, and it's worth saying:
+**What happened.** It hasn't shipped yet. It's slated for a later version, and the security
+decisions it depends on (the last section of the field notes lists them) were deferred until
+then. Without those answers there is nothing for a gateway to enforce. That is the common outcome, and it's worth saying:
 the hard part of a trust boundary is deciding where it is, not writing the proxy.
 
 **What it doesn't cover.** Text a person types. Labels are per source, so classification is only

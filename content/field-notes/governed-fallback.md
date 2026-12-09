@@ -10,7 +10,7 @@ provenance = ["agent-agent"]
 ## Context
 
 Designed September 2026 for a client; written up December 2026. Reference design, not a
-production report: proposed, not built. The client deferred the owner decisions listed below. Dated primer: https://claude.ai/artifact/Hw2j6ZrqVQgLHcwgPkBXiG
+production report: not shipped yet; slated for a later version, with the owner decisions listed below deferred until then. Dated primer: https://claude.ai/artifact/Hw2j6ZrqVQgLHcwgPkBXiG
 
 The driving constraint is a trust boundary: only internal models may see internal data, yet the
 owner wants failover to a hosted model. During an outage, a conversation with internal data can

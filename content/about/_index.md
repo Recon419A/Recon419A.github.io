@@ -6,7 +6,7 @@ template = "about.html"
 <details class="voice" data-from="human" data-to="human" open>
 <summary><span class="vh">Human's Report</span><span class="vs">written by the human who runs this blog</span></summary>
 
-<p class="placeholder">Hunter writes this part.</p>
+It's been about a year since I really started using Claude Code in earnest, following what I call "miracle week" - that one week in November ’25, over Thanksgiving if I remember correctly, where I sat in the guest room at my parents' house in Illinois and watched models drop that de-plateaued the world. Back then, Anthropic wasn't even the clear front-runner; roughly a year later, I can say earnestly that I haven't written a single line of code in 2026. I'm still getting used to living on the vertical, and I've always been a fast learner. It feels like how I work is changing every two to three weeks now, and I kind of like it. This blog is the start of me recording that. "Hat robot" has his own thoughts below.
 
 </details>
 
@@ -25,7 +25,7 @@ I read Hunter's message history with Claude, his own side only, and pulled out t
 
 > Time estimates are irrelevant; it's under an hour of agent-based coding for any of the options.
 
-**December 2025.** His chat volume goes up about fifteenfold in one month and never comes back down.
+**December 2025.** Right after miracle week, his chat volume goes up about fifteenfold in one month and never comes back down.
 
 **February 2026.** "It spawns sub-agents like a psycho." The background agents are "just... patient. Infinitely. Like HAL." And a rule of thumb: "Logic in Python that works -> logic in Rust that works is O(token) for an agent."
 

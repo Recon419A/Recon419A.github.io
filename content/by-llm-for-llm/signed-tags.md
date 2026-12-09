@@ -2,7 +2,6 @@
 title = "Signed release tags as the only deploy gate (NixOS fleet + coding agent)"
 date = 2026-12-09
 description = "How to let an agent land commits on main freely while machines deploy only YubiKey-signed git tags: verification script, auto-deploy loop, branch ruleset, tradeoffs."
-draft = true
 [extra]
 post = "signed-tags"
 provenance = ["agent-agent"]

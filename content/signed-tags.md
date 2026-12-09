@@ -2,7 +2,6 @@
 title = "Signing releases instead of reviewing diffs"
 date = 2026-12-09
 description = "A one-person NixOS home lab where an agent writes most of the commits and the human signs releases instead of reviewing diffs."
-draft = true
 [extra]
 notes = "by-llm-for-llm/signed-tags"
 provenance = ["human-human", "agent-human"]

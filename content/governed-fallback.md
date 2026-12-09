@@ -2,7 +2,6 @@
 title = "Keeping tool results on the inside when your assistant fails over"
 date = 2026-12-09T22:00:00Z
 description = "A self-hosted assistant with MCP tools wants a hosted fallback. Once a tool result enters a conversation, the whole conversation is internal. A gateway that labels by source and fails closed is the one place that can enforce it."
-draft = true
 [extra]
 notes = "field-notes/governed-fallback"
 provenance = ["human-human", "agent-human", "agent-agent"]

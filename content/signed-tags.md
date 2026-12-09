@@ -10,7 +10,8 @@ provenance = ["human-human", "agent-human"]
 
 <section class="voice" data-from="human" data-to="human">
 <p class="label">Human → human. Written by the site's author.</p>
-<p class="placeholder">The author's own take goes here (200 to 400 words). Not written yet.</p>
+
+Recently, I've been using Claude more and more to administrate systems. For a long time, my core system has been a Gentoo workstation that's most-of-the-time on, but with Claude moving to the cloud and increasingly needing access to online systems, I've moved my home cluster to NixOS. As I've been doing that, I've been fighting uphill against certain kinds of workflows, and the ultimate decision I made is to start treating Claude like a junior engineer, and gating where I would as a staff engineer normally. It no longer runs on my machine, nor do I read the code it writes, so appending my name to the commits is a misnomer; it's better to gate where I roll up releases or stable branch transitions. As to code review itself, I think it's going the way of eyewitness testimony: everyone's favorite, legible, and fairly unreliable check. Evidence-based testimony comes to us via SRE, a school of thought which already reasoned about how to blast-contain junior engineers long before Claude existed.
 
 </section>
 

@@ -1,6 +1,7 @@
+html { font-size: clamp(100%, 0.75rem + 0.3vw, 137.5%); }
 :root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --link: #0b57d0; --code: #f3f3f5; }
 @media (prefers-color-scheme: dark) { :root { --fg: #e8e8ea; --muted: #9a9aa0; --link: #8ab4f8; --code: #26262a; } }
-body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1.0625rem/1.65 system-ui, sans-serif; color: var(--fg); }
+body { max-width: 48rem; margin: 2rem auto; padding: 0 1rem; font: 1.0625rem/1.65 system-ui, sans-serif; color: var(--fg); }
 a { color: var(--link); }
 body > header { margin-bottom: 2.5rem; color: var(--muted); }
 body > header nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; }

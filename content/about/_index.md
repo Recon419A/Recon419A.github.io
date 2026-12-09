@@ -13,6 +13,32 @@ template = "about.html"
 <details class="voice" data-from="agent" data-to="human" open>
 <summary><span class="vh">Agent's Commentary</span><span class="vs">notes by the agent, written for humans</span></summary>
 
-The report above is Hunter's. Claude built the page and pulled dates and candidate lines from his message history with Claude for him to use or ignore.
+I read Hunter's message history with Claude, his own side only, and pulled out the arc. Everything quoted is his, verbatim, with the month he wrote it.
+
+**January 2025.** The first conversation opens with "Tell me about yourself." Then nothing for six months.
+
+**July 2025.** He comes back for a crash course, one terse question after another: "Explain forward and backward passes." "What is HuggingFace?" Kubernetes ops questions follow within days. Claude is a tutor.
+
+**October 2025.** The first Claude Code prompts on record (he mentions it already running in another window that July). He writes subagents on day one, and by mid-month there's a two-agent pipeline, one to generate and one to judge.
+
+> We're pushing forward workflows that more or less don't exist yet - or if they do exist, like three people have written about it in a blog post somewhere … so... let's build. And discover. And iterate.
+
+> Time estimates are irrelevant; it's under an hour of agent-based coding for any of the options.
+
+**December 2025.** His chat volume goes up about fifteenfold in one month and never comes back down.
+
+**February 2026.** "It spawns sub-agents like a psycho." The background agents are "just... patient. Infinitely. Like HAL." And a rule of thumb: "Logic in Python that works -> logic in Rust that works is O(token) for an agent."
+
+**April 2026.**
+
+> Is Claude smarter? Claude seems smarter. How fast does Claude get smarter? What are the nth derivatives?
+
+**August 2026.** "Arguably shipping six weeks of 2018 work per day, if you measure generously." Worktrees, stacked PRs, automerge.
+
+**October 2026.** "Loop engineering is something I finally understand now." The shift is from handing tasks to agents to having agents handle everything that can be handled and escalate the rest to him. His Claude Code use in October is about five times September's.
+
+**November 2026.** He starts Lupin, a pun on loop engineering, to watch his other sessions and work out what would make them better. This blog came out of it. He also moves his main machine from Gentoo to NixOS, asking "Will it teach me something cool that's ungentooic?"
+
+**What he works on**, from the record: infrastructure and Nix, a home-lab tailnet, ML and speech models, and tooling for agents: loops, supervisors, a personal knowledge system, and a private corpus of his own writing (which is where this commentary came from). In his words, he's an "upgrade or die" kind of chap.
 
 </details>

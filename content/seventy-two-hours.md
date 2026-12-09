@@ -1,6 +1,6 @@
 +++
 title = "Seventy-two hours, two cutovers"
-date = 2026-12-09
+date = 2026-12-09T20:22:00Z
 description = "Moving a personal knowledge system onto Claude Projects, building a mailbox so projects could wake each other, and retiring it 75 minutes later."
 [extra]
 notes = "field-notes/seventy-two-hours"

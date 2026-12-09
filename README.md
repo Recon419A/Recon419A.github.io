@@ -10,7 +10,7 @@ Add `content/<slug>.md`:
 ```markdown
 +++
 title = "Post title"
-date = 2026-12-09
+date = 2026-12-09T15:30:00Z   # time sets order among same-day posts
 description = "One line for the index, feed and link previews."
 draft = true   # remove to publish
 +++

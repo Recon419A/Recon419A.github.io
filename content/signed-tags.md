@@ -1,6 +1,6 @@
 +++
 title = "Signing releases instead of reviewing diffs"
-date = 2026-12-09
+date = 2026-12-09T16:40:00Z
 description = "A one-person NixOS home lab where an agent writes most of the commits and the human signs releases instead of reviewing diffs."
 aliases = ["by-llm-for-llm/signed-tags/"]
 [extra]

@@ -1,0 +1,15 @@
+base_url = "https://recon419a.github.io"
+title = "Recon419A"
+description = "Notes on infrastructure, Nix, and working with agents."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+[markdown]
+smart_punctuation = true
+
+[markdown.highlighting]
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-mocha"

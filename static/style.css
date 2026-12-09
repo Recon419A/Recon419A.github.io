@@ -1,0 +1,16 @@
+:root { color-scheme: light dark; --fg: #1d1d1f; --muted: #6e6e73; --link: #0b57d0; --code: #f3f3f5; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e8e8ea; --muted: #9a9aa0; --link: #8ab4f8; --code: #26262a; } }
+body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1.0625rem/1.65 system-ui, sans-serif; color: var(--fg); }
+a { color: var(--link); }
+header { margin-bottom: 2.5rem; color: var(--muted); }
+header a:first-child { font-weight: 600; color: var(--fg); text-decoration: none; }
+time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.posts { list-style: none; padding: 0; }
+.posts li { margin: .4rem 0; }
+.posts time { margin-right: .75rem; }
+pre, code { font: .9em ui-monospace, monospace; background: var(--code); border-radius: 4px; }
+pre { padding: .8rem 1rem; overflow-x: auto; }
+code { padding: .1em .3em; }
+pre code { padding: 0; }
+blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--muted); color: var(--muted); }
+img { max-width: 100%; }

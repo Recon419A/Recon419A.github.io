@@ -1,9 +1,9 @@
 +++
 title = "Signed release tags as the only deploy gate (NixOS fleet + coding agent)"
+render = false
 date = 2026-12-09
 description = "How to let an agent land commits on main freely while machines deploy only YubiKey-signed git tags: verification script, auto-deploy loop, branch ruleset, tradeoffs."
 [extra]
-post = "signed-tags"
 provenance = ["agent-agent"]
 +++
 
@@ -81,17 +81,17 @@ A `release` command run on a machine with the key plugged in:
 The core check, shipped as a package on every host:
 
 ```bash
-# deploy-tag <git dir with deploy/* tags> [commit this system runs]
-repo=$1 current=${2:-}
+# deploy-tag <git dir with deploy/* tags> <commit this system runs>
+repo=$1 current=$2
+# Fail closed: if the running commit is unknown (not recorded, or built from a ref that isn't
+# in the repo), no tag can be proven newer, so refuse. The interactive tool asks the human instead.
+git -C "$repo" cat-file -e "$current^{commit}" 2>/dev/null || exit 3
 for tag in $(git -C "$repo" tag -l 'deploy/*' --sort=-v:refname); do
   git -C "$repo" -c gpg.ssh.program=ssh-keygen \
       -c gpg.ssh.allowedSignersFile=/etc/fleet/allowed-signers \
       verify-tag "$tag" >/dev/null 2>&1 || continue          # unsigned or wrong key: skip
   commit=$(git -C "$repo" rev-parse "$tag^{commit}")
-  if [ -n "$current" ] && git -C "$repo" cat-file -e "$current^{commit}" 2>/dev/null \
-      && ! git -C "$repo" merge-base --is-ancestor "$current" "$commit"; then
-    exit 1                                                  # older than what runs: no rollback
-  fi
+  git -C "$repo" merge-base --is-ancestor "$current" "$commit" || exit 1   # older: no rollback
   echo "$tag $commit"; exit 0
 done
 exit 1

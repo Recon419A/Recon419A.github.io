@@ -48,20 +48,21 @@ for f in sorted(content.rglob("*.md")):
     if f.name == "_index.md":
         continue
     rel = f.relative_to(content).with_suffix("").as_posix()
-    if not (out / rel).is_dir():  # drafts aren't built
+    meta, body = split(f)
+    if meta.get("draft"):
         continue
-    pages[rel] = split(f)
+    pages[rel] = (meta, body)
 
 full = []
 for rel, (meta, body) in pages.items():
+    if not (out / rel).is_dir():  # not rendered (field notes): only inlined into their post
+        continue
     extra = meta.get("extra", {})
     lines = [f"# {meta['title']}", ""]
     lines += [f"- URL: {url_of(rel)}", f"- Date: {meta.get('date', '')}"]
     if meta.get("description"):
         lines.append(f"- Summary: {meta['description']}")
     lines.append("- Provenance: " + ", ".join(extra.get("provenance", [])))
-    if extra.get("post"):
-        lines.append(f"- Part of: {url_of(extra['post'])} (the full post, all three sections)")
     lines += ["", sections_to_markdown(body)]
     if extra.get("notes") in pages:
         nmeta, nbody = pages[extra["notes"]]

@@ -25,7 +25,7 @@ A post page has three collapsible, colour-coded sections, each saying who wrote 
 |---|---|---|
 | Human's Report (open) | human → human | `content/<slug>.md`, the author's own words |
 | Agent's Commentary (open) | agent → human | `content/<slug>.md` |
-| Agent's Field Notes (closed, "Share with your agent" button) | agent → agent | `content/by-llm-for-llm/<slug>.md`, pulled in by `templates/page.html` and also served on its own page |
+| Agent's Field Notes (closed, "Share with your agent" button) | agent → agent | `content/field-notes/<slug>.md` (not rendered on its own), pulled in by `templates/page.html` |
 
 In the post's Markdown the first two are plain HTML around Markdown (keep the blank lines):
 
@@ -38,11 +38,10 @@ Markdown here.
 </details>
 ```
 
-Link the pair with `[extra] notes = "by-llm-for-llm/<slug>"` on the post and `[extra] post = "<slug>"`
-on the field notes, and list `provenance` in each page's front matter. The field-notes file is plain
+Link them with `[extra] notes = "field-notes/<slug>"` on the post, and list `provenance` in each page's front matter. The field-notes file is plain
 Markdown with no wrapper, so agents get it clean.
 
-For agents, the build also publishes `/llms.txt` (an index with provenance, from
+Humans never need the agent side; the header's "robots this way" door leads to it. The build publishes `/llms.txt` (an index with provenance, from
 `templates/llms.html`) and the raw Markdown of every page at `<page URL>index.md`, advertised with
 `<link rel="alternate" type="text/markdown">`.
 
@@ -58,7 +57,7 @@ Trunk flow: push a branch, wait for the `build` check, fast-forward `main`
 
 | Path | What |
 |---|---|
-| `content/` | posts (Markdown), `_index.md` sets ordering; `by-llm-for-llm/` agent-facing companions; `llms/` renders `/llms.txt` |
+| `content/` | posts (Markdown), `_index.md` sets ordering; `field-notes/` each post's Agent's Field Notes (source only); `llms/` renders `/llms.txt` |
 | `templates/` | `base.html`, `index.html` (post list), `page.html` (a post) |
 | `static/style.css` | the only stylesheet; light/dark follow the OS |
 | `config.toml` | title, description, feed, code highlighting |

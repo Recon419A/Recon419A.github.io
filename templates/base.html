@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
 </head>
 <body>
-  <header><a href="{{ config.base_url }}/">{{ config.title }}</a> · <a href="{{ get_url(path='by-llm-for-llm/') }}">by LLM, for LLM</a> · <a href="{{ get_url(path='atom.xml') }}">feed</a></header>
+  <header><a href="{{ config.base_url }}/">{{ config.title }}</a><a class="robots" href="{{ get_url(path='llms.txt') }}" title="For agents: plain-text index of everything here">🤖 robots this way</a></header>
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

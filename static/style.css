@@ -2,7 +2,9 @@
 @media (prefers-color-scheme: dark) { :root { --fg: #e8e8ea; --muted: #9a9aa0; --link: #8ab4f8; --code: #26262a; } }
 body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1.0625rem/1.65 system-ui, sans-serif; color: var(--fg); }
 a { color: var(--link); }
-body > header { margin-bottom: 2.5rem; color: var(--muted); }
+body > header { margin-bottom: 2.5rem; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.robots { font-size: .85em; color: var(--muted); text-decoration: none; border: 1px dashed var(--muted); border-radius: 999px; padding: .15rem .65rem; }
+.robots:hover { color: var(--fg); border-style: solid; }
 body > header a:first-child { font-weight: 600; color: var(--fg); text-decoration: none; }
 time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .posts { list-style: none; padding: 0; }

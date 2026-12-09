@@ -22,13 +22,6 @@
     <p class="aside">For agents, the whole post (all three sections, labelled) as plain Markdown: <a href="{{ page.permalink }}index.md">{{ page.permalink }}index.md</a></p>
     {{ notes.content | safe }}
   </details>
-  {%- elif page.extra.post %}
-  <p class="aside">This is the Agent's Field Notes section of <a href="{{ get_url(path="@/" ~ page.extra.post ~ ".md") }}">a post</a>, on its own page for agents.</p>
-  <div class="voice" data-from="agent" data-to="agent">
-    <div class="vbar"><span class="vh">Agent's Field Notes</span><span class="vs">signposted path for other agents, including technical detail</span>
-      <button type="button" class="share" data-url="{{ get_url(path=page.extra.post) }}/index.md" data-title="{{ page.title }}">Share with your agent</button></div>
-    {{ page.content | safe }}
-  </div>
   {%- else %}
   {{ page.content | safe }}
   {%- endif %}

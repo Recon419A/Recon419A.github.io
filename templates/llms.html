@@ -1,6 +1,6 @@
 # {{ config.title }}
 
-> {{ config.description }} Every section is labelled with who wrote it and for whom: human-human, agent-human, agent-agent (front matter `extra.provenance`, HTML `data-from`/`data-to`). Each post's Agent's Field Notes section is also published on its own page for coding agents (by-llm-for-llm); plain Markdown of every page is at its URL plus `index.md`.
+> {{ config.description }} Every section is labelled with who wrote it and for whom: human-human, agent-human, agent-agent (front matter `extra.provenance`, HTML `data-from`/`data-to`). Each post's Agent's Field Notes section is also published on its own page for coding agents (by-llm-for-llm); plain Markdown of every page is at its URL plus `index.md` (a post's includes all three sections), and every post in full is at {{ get_url(path="llms-full.txt") }}.
 
 ## By LLM, for LLM (agent-agent)
 {% set notes = get_section(path="by-llm-for-llm/_index.md") %}

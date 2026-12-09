@@ -14,7 +14,7 @@
         default = pkgs.stdenvNoCC.mkDerivation {
           name = "blog";
           src = self;
-          nativeBuildInputs = [ pkgs.zola ];
+          nativeBuildInputs = [ pkgs.zola pkgs.python3 ];
           # zola builds an HTTP client at startup and panics without a CA bundle, even offline.
           SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
           buildPhase = ''
@@ -22,12 +22,8 @@
             # llms.txt is rendered by Zola as a hidden page; move it to the root.
             mv $out/llms/index.html $out/llms.txt && rmdir $out/llms
             sed -i '/\/llms\//d' $out/sitemap.xml
-            # Plain Markdown beside every built page (<url>index.md), for agents.
-            cd content
-            find . -name '*.md' ! -name '_index.md' | while read -r f; do
-              d=$out/''${f%.md}
-              if [ -d "$d" ]; then cp "$f" "$d/index.md"; fi
-            done
+            # The warehouse: plain Markdown of every page at <url>index.md, and /llms-full.txt.
+            python3 scripts/agent-export.py content $out https://recon419a.github.io
           '';
           dontInstall = true;
         };

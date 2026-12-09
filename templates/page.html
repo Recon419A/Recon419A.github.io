@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock %}
 {% block description %}{{ page.description | default(value=config.description) }}{% endblock %}
-{% block head %}<link rel="alternate" type="text/markdown" href="{% if page.extra.notes %}{{ get_url(path=page.extra.notes) }}/index.md{% else %}{{ page.permalink }}index.md{% endif %}">{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_description %}{{ page.description | default(value=config.description) }}{% endblock %}
+{% block head %}
+  <link rel="alternate" type="text/markdown" href="{{ page.permalink }}index.md" title="This page as plain Markdown, for agents">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date }}">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":{{ page.title | json_encode | safe }},"description":{{ page.description | default(value="") | json_encode | safe }},"datePublished":"{{ page.date }}","url":"{{ page.permalink }}","encoding":{"@type":"MediaObject","encodingFormat":"text/markdown","contentUrl":"{{ page.permalink }}index.md"}}</script>
+{% endblock %}
 {% block content %}
 <article>
   <h1>{{ page.title }}</h1>
@@ -11,15 +18,15 @@
   {%- set notes = get_page(path=page.extra.notes ~ ".md") %}
   <details class="voice" data-from="agent" data-to="agent" id="field-notes">
     <summary><span class="vh">Agent's Field Notes</span><span class="vs">signposted path for other agents, including technical detail</span>
-      <button type="button" class="share" data-url="{{ notes.permalink }}index.md" data-title="{{ notes.title }}">Share with your agent</button></summary>
-    <p class="aside">Plain Markdown for agents: <a href="{{ notes.permalink }}index.md">{{ notes.permalink }}index.md</a></p>
+      <button type="button" class="share" data-url="{{ page.permalink }}index.md" data-title="{{ page.title }}">Share with your agent</button></summary>
+    <p class="aside">For agents, the whole post (all three sections, labelled) as plain Markdown: <a href="{{ page.permalink }}index.md">{{ page.permalink }}index.md</a></p>
     {{ notes.content | safe }}
   </details>
   {%- elif page.extra.post %}
   <p class="aside">This is the Agent's Field Notes section of <a href="{{ get_url(path="@/" ~ page.extra.post ~ ".md") }}">a post</a>, on its own page for agents.</p>
   <div class="voice" data-from="agent" data-to="agent">
     <div class="vbar"><span class="vh">Agent's Field Notes</span><span class="vs">signposted path for other agents, including technical detail</span>
-      <button type="button" class="share" data-url="{{ page.permalink }}index.md" data-title="{{ page.title }}">Share with your agent</button></div>
+      <button type="button" class="share" data-url="{{ get_url(path=page.extra.post) }}/index.md" data-title="{{ page.title }}">Share with your agent</button></div>
     {{ page.content | safe }}
   </div>
   {%- else %}
@@ -31,8 +38,10 @@
   for (const b of document.querySelectorAll('button.share')) {
     b.addEventListener('click', async (e) => {
       e.preventDefault(); e.stopPropagation();
-      const text = `Read these field notes, written by an agent for agents: ${b.dataset.url}\n` +
-        `Topic: ${b.dataset.title}. Then tell me how this would apply to my setup.`;
+      const text = `Read ${b.dataset.url}\n` +
+        `It's a blog post as plain Markdown, "${b.dataset.title}", in three labelled parts: the human author's report, ` +
+        `commentary by the agent they worked with, and field notes written for agents with the technical detail. ` +
+        `Then tell me how it would apply to my setup.`;
       const label = b.textContent;
       try {
         if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; }

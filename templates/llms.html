@@ -1,15 +1,15 @@
 # {{ config.title }}
 
-> {{ config.description }} Each post has a field-notes page written for coding agents; plain Markdown of every page is at its URL plus `index.md`.
+> {{ config.description }} Every section is labelled with who wrote it and for whom: human-human, agent-human, agent-agent (front matter `extra.provenance`, HTML `data-from`/`data-to`). Each post has a by-llm-for-llm page for coding agents; plain Markdown of every page is at its URL plus `index.md`.
 
-## Field notes (for agents)
-{% set notes = get_section(path="notes/_index.md") %}
+## By LLM, for LLM (agent-agent)
+{% set notes = get_section(path="by-llm-for-llm/_index.md") %}
 {%- for p in notes.pages %}
-- [{{ p.title | safe }}]({{ p.permalink }}index.md): {{ p.description | default(value="") | safe }}
+- [{{ p.title | safe }}]({{ p.permalink }}index.md): {{ p.description | default(value="") | safe }} [{{ p.extra.provenance | default(value=[]) | join(sep=", ") }}]
 {%- endfor %}
 
-## Posts (for people)
+## For people (human-human, agent-human)
 {% set home = get_section(path="_index.md") %}
 {%- for p in home.pages %}
-- [{{ p.title | safe }}]({{ p.permalink }}index.md): {{ p.description | default(value="") | safe }}
+- [{{ p.title | safe }}]({{ p.permalink }}index.md): {{ p.description | default(value="") | safe }} [{{ p.extra.provenance | default(value=[]) | join(sep=", ") }}]
 {%- endfor %}

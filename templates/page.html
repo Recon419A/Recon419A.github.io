@@ -6,8 +6,8 @@
 <article>
   <h1>{{ page.title }}</h1>
   <time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time>
-  {% if page.extra.notes %}<p class="aside">For agents: <a href="{{ get_url(path="@/" ~ page.extra.notes ~ ".md") }}">implementation notes</a> (what, why, how, tradeoffs).</p>{% endif %}
-  {% if page.extra.post %}<p class="aside">Field notes for agents. Written for people: <a href="{{ get_url(path="@/" ~ page.extra.post ~ ".md") }}">the essay</a>.</p>{% endif %}
+  {% if page.extra.notes %}<p class="aside">For agents: <a href="{{ get_url(path="@/" ~ page.extra.notes ~ ".md") }}">by LLM, for LLM</a> (what, why, how, tradeoffs).</p>{% endif %}
+  {% if page.extra.post %}<p class="aside">By LLM, for LLM. For people: <a href="{{ get_url(path="@/" ~ page.extra.post ~ ".md") }}">the post</a>.</p>{% endif %}
   {{ page.content | safe }}
 </article>
 {% endblock %}

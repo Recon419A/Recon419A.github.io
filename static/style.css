@@ -15,3 +15,8 @@ pre code { padding: 0; }
 blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--muted); color: var(--muted); }
 img { max-width: 100%; }
 .aside { color: var(--muted); font-size: .95em; }
+.voice { margin: 2.5rem 0; }
+.voice .label { font-size: .85em; color: var(--muted); border-bottom: 1px solid color-mix(in srgb, var(--muted) 40%, transparent); padding-bottom: .4rem; }
+.voice[data-from="human"] .label::before { content: "✍ "; }
+.voice[data-from="agent"] .label::before { content: "⚙ "; }
+.placeholder { border: 1px dashed var(--muted); padding: 1rem; color: var(--muted); }

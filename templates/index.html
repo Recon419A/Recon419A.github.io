@@ -8,7 +8,8 @@
   {% for page in paginator.pages %}
   <li class="card">
     <article>
-      <p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%b %-d, %Y") }}</time><span class="dot">·</span>{{ page.reading_time }} min read</p>
+      <time datetime="{{ page.date }}"><b>{{ page.date | date(format="%d") }}</b><span>{{ page.date | date(format="%b %Y") }}</span></time>
+      <div class="body">
       <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
       {% if page.description %}<p class="blurb">{{ page.description }}</p>{% endif %}
       {% if page.extra.provenance %}
@@ -18,8 +19,10 @@
         {% elif p == "agent-human" %}<li data-v="agent-human">Agent's Commentary</li>
         {% elif p == "agent-agent" %}<li data-v="agent-agent">Field Notes</li>{% endif %}
         {% endfor %}
+        <li class="rt">{{ page.reading_time }} min read</li>
       </ul>
       {% endif %}
+      </div>
     </article>
   </li>
   {% endfor %}

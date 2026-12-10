@@ -1,0 +1,72 @@
+# Claude's cloud sessions push to claude/** as Hunter (the Claude App's user token), so a PR they open
+# is Hunter's and he can't approve it. This workflow opens the PR as github-actions[bot] instead and
+# turns on rebase auto-merge. The ruleset on main then decides: PRs that touch paths in CODEOWNERS
+# wait for Hunter's approval, everything else merges once main's required checks pass.
+# Same setup as Recon419A/kms (live 2026-12-09); rolled out to every repo 2026-12-10.
+# Safety: it only turns on auto-merge when main's ruleset requires code-owner review. Without that
+# rule it opens the PR and leaves it for Hunter, so nothing merges ungated before the ruleset is on.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests",
+# and Settings > General > "Allow auto-merge".
+name: claude-pr
+
+on:
+  push:
+    branches: ["claude/**"]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: claude-pr-${{ github.ref }}
+
+jobs:
+  # GitHub skips "delete head branch on merge" when github-actions[bot] did the merge, so sweep instead:
+  # delete each bot branch whose tip is exactly the head of a merged PR (no newer commits on it).
+  delete-merged-branches:
+    if: ${{ github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/pulls?state=closed&sort=updated&direction=desc&per_page=50" \
+            --jq '.[] | select(.merged_at != null and (.head.ref | test("^(claude)/"))) | [.head.ref, .head.sha] | @tsv' |
+          while IFS=$'\t' read -r ref sha; do
+            tip=$(gh api "repos/$REPO/git/ref/heads/$ref" --jq .object.sha 2>/dev/null || true)
+            if [ "$tip" = "$sha" ]; then echo "delete $ref"; gh api -X DELETE "repos/$REPO/git/refs/heads/$ref"; fi
+          done
+
+  open-and-auto-merge:
+    if: ${{ github.event_name == 'push' && !github.event.deleted }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open the PR (if none) and turn on auto-merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          ahead=$(gh api "repos/$REPO/compare/$BASE...$GITHUB_SHA" --jq .ahead_by)
+          if [ "$ahead" = "0" ]; then echo "Nothing ahead of $BASE."; exit 0; fi
+          num=$(gh pr list -R "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$num" ]; then
+            title=$(gh api "repos/$REPO/commits/$GITHUB_SHA" --jq '.commit.message | split("\n")[0]')
+            body=$(gh api "repos/$REPO/compare/$BASE...$GITHUB_SHA" --jq '[.commits[] | "- " + (.commit.message | split("\n")[0])] | join("\n")')
+            url=$(gh pr create -R "$REPO" --base "$BASE" --head "$BRANCH" --title "$title" \
+              --body "$(printf 'Opened by the claude-pr workflow for `%s`.\n\n%s\n' "$BRANCH" "$body")")
+            num=${url##*/}
+          fi
+          gated=$(gh api "repos/$REPO/rules/branches/$BASE" \
+            --jq '[.[] | select(.type == "pull_request" and .parameters.require_code_owner_review)] | length')
+          if [ "$gated" = "0" ]; then
+            echo "$BASE's ruleset doesn't require code-owner review: PR #$num left for Hunter to merge."; exit 0
+          fi
+          gh pr merge -R "$REPO" "$num" --auto --rebase || gh pr merge -R "$REPO" "$num" --rebase

@@ -1,0 +1,5 @@
+# Changes to these paths wait for Hunter's approval. Everything else auto-merges once `build` passes.
+/.github/ @Recon419A
+# Merging to main publishes: posts and pages go out under Hunter's name.
+/content/ @Recon419A
+/config.toml @Recon419A

@@ -36,7 +36,7 @@ field notes. Laptops switch live. Bootstrap per host: one manual `rebuild` and r
 keys for private inputs. No push trigger and no privileged broker: the tag is the authorization,
 so nothing else needs to carry it.
 
-## Example 2: append-only archival (design, in progress as of 2026-12-11)
+## Example 2: append-only archival (built, in review, not yet deployed as of 2026-12-11)
 
 Prior state: every archive write needed the owner's passphrase and a hardware-key touch.
 Correct for new data types, wasteful for the Nth file of an approved type.
@@ -45,9 +45,16 @@ Design:
 
 - Separate restic repository for the firehose, served by `rest-server --append-only`. The
   firehose key cannot open the main archive.
-- Dedicated system user, no login shell, no sudo, systemd timer. It polls the recording service,
-  stores raw outputs (audio, vendor transcript, vendor summary) as-is.
-- Downstream ingest is content-hash incremental, so re-runs are idempotent.
+- Dedicated system user: no login shell, no sudo, `ProtectSystem=strict`, hourly systemd timer.
+  It polls the recording service, skips anything whose sha256 it has already seen, and stores
+  raw outputs (audio, vendor transcript, vendor summary) as-is. Each new or changed recording is
+  one ordinary restic snapshot, verified by a restore check before the plaintext copy is deleted.
+- The append-only REST endpoint listens only on loopback and the private overlay network. That
+  is an access change, so it waits on the owner's review like any other.
+- Downstream ingest uses the snapshot ID as its cache key and the existing schema check as its
+  gate, so re-runs are idempotent and a new data shape is refused rather than guessed at.
+- Remaining human steps are one-time: logging the system user in to the recording service and
+  adding deploy keys.
 - Derived data (local re-transcription primed with a glossary of names and acronyms; speaker
   diarization) goes to a separate derived layer keyed by a hash of input, model, parameters and
   glossary. Whether it beats the vendor's transcript is a hypothesis with a test (WER, named-entity

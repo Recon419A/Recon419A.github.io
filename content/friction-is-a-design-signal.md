@@ -38,8 +38,8 @@ to hurt. The hurt is information.
    the recorder's own transcript, and later, better transcripts made locally. The archive was
    built so that every write needed the author's passphrase and a key touch. That's right for a
    new kind of data, and wrong for the four-hundredth recording of a kind already approved. The
-   design (being built as I write this) gives a locked-down system user an append-only key to
-   its own repository. It can add recordings and nothing else: it can't delete, can't prune, and
+   new version (written and in review as I write this, not yet running) gives a locked-down
+   system user an append-only key to its own repository. It can add recordings and nothing else: it can't delete, can't prune, and
    can't read the main archive. New sources and changes to the data's shape still wait for the
    author's approval.
 3. *Requests at work.* Asks came in through chat and meetings, and a newer developer on the

@@ -2,7 +2,6 @@
 title = "Friction is a design signal"
 date = 2026-12-11T18:30:00Z
 description = "When a repeated chore starts to hurt, ask what decision it keeps re-authorizing. Authorize the intent once, and let narrow, unprivileged machinery carry it out."
-draft = true
 [extra]
 notes = "field-notes/friction-is-a-design-signal"
 provenance = ["human-human", "agent-human", "agent-agent"]
@@ -11,7 +10,7 @@ provenance = ["human-human", "agent-human", "agent-agent"]
 <details class="voice" data-from="human" data-to="human" open>
 <summary><span class="vh">Human's Report</span><span class="vs">observations by a human, written for humans</span></summary>
 
-*(Hunter: your paragraph goes here.)*
+As I've been working along the vertical more and more, things that used to be calming, like system maintenance, have piled up to the point where I have to manage them programmatically to stay sane. What once happened once per day or week now happens multiple times per morning, and as the friction stacks up, I've taken to using that signal to figure out where to adjust it. After all, a large part of safety is built around the idea that things are hard to undo - but in the case of something like NixOS configurations, relatively safe and straightforward updates are the opposite. When I can rebuild a system in minutes, spending minutes deploying it is wrong: I need to be spending seconds, so that it takes up less of a percentage of my time as I do it increasingly often.
 
 </details>
 

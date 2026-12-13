@@ -36,12 +36,12 @@ field notes. Laptops switch live. Bootstrap per host: one manual `rebuild` and r
 keys for private inputs. No push trigger and no privileged broker: the tag is the authorization,
 so nothing else needs to carry it.
 
-## Example 2: append-only archival (built, in review, not yet deployed as of 2026-12-11)
+## Example 2: append-only archival (built; live since 2026-12-13)
 
 Prior state: every archive write needed the owner's passphrase and a hardware-key touch.
 Correct for new data types, wasteful for the Nth file of an approved type.
 
-Design:
+Built (merged 2026-12-11, first run 2026-12-13: backlog archived, restore check passed, downstream ingest ran with no human touch):
 
 - Separate restic repository for the firehose, served by `rest-server --append-only`. The
   firehose key cannot open the main archive.
@@ -84,5 +84,5 @@ what needs a short written plan first, and what needs the human.
 
 - One person's home fleet (NixOS flake, hardware-key SSH signing, Tailscale), a personal restic
   archive on cloud storage, and a small work team. A coding agent writes most commits.
-- All three changes were made or designed on 2026-12-11; the owner saw the shared shape the same
+- All three changes were made or designed on 2026-12-11 (the archive went live 2026-12-13); the owner saw the shared shape the same
   afternoon.

@@ -69,9 +69,8 @@ history and no tools. The gateway makes that choice explicit and enforced instea
 Plenty of useful work fits in the second option. None of it involves the internal data.
 
 **What happened.** It was designed, partly built, redesigned, and written up as a reference
-implementation. It hasn't shipped, and it is now postponed indefinitely. The security decisions
-it depends on (the last section of the field notes lists them) were deferred along the way. Without
-those answers there is nothing for a gateway to enforce. That is the common outcome, and it's worth
+implementation. It hasn't shipped yet. The security decisions it depends on (the last section
+of the field notes lists them) were deferred along the way. Without those answers there is nothing for a gateway to enforce. That is the common outcome, and it's worth
 saying: the hard part of a trust boundary is deciding where it is, not writing the proxy.
 
 **What it doesn't cover.** Text a person types. Labels are per source, so classification is only
